@@ -1,5 +1,4 @@
 import os
-import shutil
 
 def save_screenshot(driver, filename, test_name, folder="screenshots"):
     test_folder = os.path.join(folder, test_name)
@@ -14,7 +13,6 @@ def clear_screenshots(folder="screenshots"):
             if os.path.isfile(file_path):
                 os.remove(file_path)
             elif os.path.isdir(file_path):
-                # Borra subcarpetas y su contenido
                 for subfile in os.listdir(file_path):
                     os.remove(os.path.join(file_path, subfile))
                 os.rmdir(file_path)
